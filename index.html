@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gift For You ❤️</title>
+    <style>
+        body {
+            margin: 0; padding: 0; background-color: #fce4ec;
+            display: flex; justify-content: center; align-items: center;
+            height: 100vh; font-family: 'Arial', sans-serif; overflow: hidden;
+        }
+
+        /* Desain Koper Pink */
+        #screen-lock { text-align: center; }
+        .koper {
+            background-color: #f06292; width: 280px; padding: 30px;
+            border-radius: 40px; box-shadow: 0 15px 0 #d81b60;
+            color: white; position: relative;
+        }
+        .koper::before {
+            content: ''; position: absolute; top: -25px; left: 50%;
+            transform: translateX(-50%); width: 80px; height: 40px;
+            border: 8px solid #f06292; border-bottom: none; border-radius: 40px 40px 0 0;
+        }
+
+        /* Gembok Angka */
+        .lock-container { display: flex; justify-content: center; gap: 10px; margin: 20px 0; }
+        .dial {
+            background: white; color: #333; width: 55px;
+            border-radius: 10px; padding: 5px; font-weight: bold; font-size: 20px;
+        }
+        .arrow { cursor: pointer; color: #f06292; font-size: 15px; padding: 5px; user-select: none; }
+        
+        .check-btn {
+            background: white; color: #f06292; border: none;
+            padding: 12px 25px; border-radius: 10px; font-weight: bold;
+            cursor: pointer; width: 100%; box-shadow: 0 4px 0 #e0e0e0;
+        }
+
+        /* Area Video Fullscreen */
+        #gift-area {
+            display: none; position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%; background: #000;
+            z-index: 999;
+        }
+        iframe { width: 100%; height: 100%; border: none; }
+    </style>
+</head>
+<body>
+
+    <div id="screen-lock">
+        <div class="koper">
+            <div style="font-size: 40px;">💗</div>
+            <div style="margin: 10px 0; font-weight: bold;">masukan kode sandi</div>
+            
+            <div class="lock-container">
+                <div class="dial">
+                    <div class="arrow" onclick="change(0, 1)">▲</div>
+                    <div id="d0">00</div>
+                    <div class="arrow" onclick="change(0, -1)">▼</div>
+                </div>
+                <div class="dial">
+                    <div class="arrow" onclick="change(1, 1)">▲</div>
+                    <div id="d1">00</div>
+                    <div class="arrow" onclick="change(1, -1)">▼</div>
+                </div>
+                <div class="dial">
+                    <div class="arrow" onclick="change(2, 1)">▲</div>
+                    <div id="d2">00</div>
+                    <div class="arrow" onclick="change(2, -1)">▼</div>
+                </div>
+            </div>
+            <button class="check-btn" onclick="check()">BUKA SEKARANG</button>
+        </div>
+    </div>
+
+    <div id="gift-area">
+        <iframe id="vt-video" src="" allow="autoplay"></iframe>
+    </div>
+
+    <script>
+        let codes = [0, 0, 0];
+        const target = [17, 5, 20];
+
+        function change(idx, val) {
+            codes[idx] += val;
+            if (codes[idx] < 0) codes[idx] = 99;
+            if (codes[idx] > 99) codes[idx] = 0;
+            document.getElementById("d" + idx).innerText = codes[idx] < 10 ? "0" + codes[idx] : codes[idx];
+        }
+
+        function check() {
+            if (codes[0] === target[0] && codes[1] === target[1] && codes[2] === target[2]) {
+                document.getElementById("screen-lock").style.display = "none";
+                const area = document.getElementById("gift-area");
+                area.style.display = "block";
+                // Memasukkan link video saat gembok terbuka
+                document.getElementById("vt-video").src = "https://www.tiktok.com/embed/v2/7464198595568192774?autoplay=1";
+            } else {
+                alert("Kode salah! Coba lagi ❤️");
+            }
+        }
+    </script>
+</body>
+</html>
